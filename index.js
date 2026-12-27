@@ -10,6 +10,7 @@ import bash from 'highlight.js/lib/languages/bash'
 import html from 'rehype-stringify'
 import {stream} from 'unified-stream'
 import {changeMdLinks} from './lib/change-md-links.js'
+import {paragraphPermalinks} from './lib/paragraph-permalinks.js'
 import {asHTMLDocument} from './lib/as-html-doc.js'
 
 const createPipeline = (cfg) => {
@@ -27,6 +28,7 @@ const createPipeline = (cfg) => {
 	.use(raw)
 	.use(slug)
 	.use(alerts)
+	.use(paragraphPermalinks, cfg.paragraphPermalinks ?? false)
 	.use(link, {
 		behaviour: 'append',
 		properties: {

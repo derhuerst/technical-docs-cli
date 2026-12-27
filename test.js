@@ -29,6 +29,29 @@ const render = (rendererCfg, input) => {
 	})
 }
 
+{
+	const withLinks = createPipeline({paragraphPermalinks: true})
+	const renderDoc = (input) => withLinks.processSync(input).toString()
+	const text = 'A *short* paragraph.'
+	ok(!(await render({}, text)).includes('paragraph-anchor'))
+
+	const doc = renderDoc(text)
+	const id = doc.match(/<p id="([^"]+)">/)?.[1]
+	ok(id, 'expected a paragraph ID')
+	ok(doc.includes(`href="#${id}"`))
+	ok(doc.includes('A <em>short</em> paragraph.'))
+
+	const moved = renderDoc('Intro.\n\nA short\nparagraph.\n\n' + text)
+	ok(moved.includes(`<p id="${id}">`), 'reflow and emphasis should not change the ID')
+	ok(moved.includes(`href="#${id}-2"`), 'repeated paragraphs need unique links')
+
+	const collision = renderDoc(`# ${id}\n\n${text}`)
+	ok(collision.includes(`<h1 id="${id}">`))
+	ok(collision.includes(`<p id="${id}-2">`))
+
+	console.log('paragraph permalinks seem to work')
+}
+
 const t1 = `\
 - [internal relative](/foo/readme.md)
 - [external absolute](https://github.com/derhuerst/technical-docs-cli/blob/foo/bar/readme.md)
