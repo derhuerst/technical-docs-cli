@@ -29,6 +29,10 @@ Options:
         Link to the syntax highlighting stylesheet. Default: ./syntax.css
     --change-md-links
         Change `*.md` links to `.html`. Default: true
+    --paragraph-permalinks
+        Add a link to each paragraph of text. Default: false
 Examples:
     cat readme.md | build-technical-doc >index.html
 ```
+
+Use `--paragraph-permalinks` (or `{paragraphPermalinks: true}` in JavaScript) to add a ¶ link after each paragraph. IDs are based on the rendered text, so moving a paragraph or rewrapping a line preserves the link. Editing the text changes the ID. Repeated paragraphs get numbered suffixes in document order.

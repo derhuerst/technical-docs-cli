@@ -7,6 +7,7 @@ const argv = mri(process.argv.slice(2), {
 		'help', 'h',
 		'version', 'v',
 		'inline-html',
+		'paragraph-permalinks',
 	]
 })
 
@@ -23,6 +24,8 @@ Options:
         Change \`*.md\` links to \`.html\`. Default: true
     --inline-html
         Accept dangerous inline HTML? Default: false
+    --paragraph-permalinks
+        Add a link to each paragraph of text. Default: false
 Examples:
     cat readme.md | build-technical-doc >index.html
 \n`)
@@ -59,6 +62,7 @@ const renderer = createMarkdownRenderer({
 		? () => false
 		: null,
 	inlineHtml: !!argv['inline-html'],
+	paragraphPermalinks: !!argv['paragraph-permalinks'],
 })
 
 process.stdin
